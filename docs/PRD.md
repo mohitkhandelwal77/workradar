@@ -50,6 +50,8 @@ Tools like LinearB, Swarmia and Jellyfish measure how a team ships over weeks or
 
 ## 7. MVP scope
 **In:** one Dashboard; All work, Needs you, Done, Activity, Team and Search; fixed priority rules; AI daily summary with backup; Assign, Mark done, Snooze, Reply with Undo; what-if cards; phone layout. All data is pretend.
+**Deliberate choice, mock data:** the data is hand-written to tell one clear story (a launch in 3 days, 3 people blocked, an alert with no owner), so every screen, test and demo is repeatable. Public datasets were considered and not used: they come from other companies and would not tell this story.
+**Voluntary extra:** one online helper (`api/summary.js`) lets a real AI (Gemini) write the daily summary. It is checked against real item ids and falls back to a ready-made summary. It is the only integration; nothing reads real Slack, Jira, GitHub or email.
 **Out for now:** real connections and sign-in, sending any message, several teams, settings, notifications.
 
 ## 8. Assumptions
