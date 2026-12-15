@@ -46,5 +46,5 @@ Last updated: 16 Dec 2026 (session 4)
 - Real Gemini untested: needs "Ship it", then Mohit pastes `GEMINI_API_KEY` into Vercel himself, then run `tests/eval-set.md` by hand.
 
 ## Next
-- Mohit: deploy on Vercel (steps in `docs/DEPLOY.md`), paste GEMINI_API_KEY into Vercel himself, send the live link. Then Claude puts it in README and `docs/AI_WORKFLOW.md`, and runs `tests/eval-set.md` against the real AI.
+- Deployed: https://workradar-sandy.vercel.app (16 Dec). Mohit: add GEMINI_API_KEY in Vercel > Settings > Environment Variables, then Redeploy. Then Claude checks the banner says AI-written and runs `tests/eval-set.md`.
 - Deadline Sat 19 Dec; PRD due Fri 18 Dec.

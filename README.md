@@ -9,6 +9,6 @@ One screen for an engineering manager's day: top work, what happened, what needs
 
 Built by **Mohit Khandelwal** with Claude Code, as the final assignment of Airtribe's Product Management Launchpad (Dec 2026).
 
-Live: _add the Vercel link here after deploy (see `docs/DEPLOY.md`)_ · Code: https://github.com/mohitkhandelwal77/workradar · Design: _added after design_ · How it was built: `docs/AI_WORKFLOW.md`
+Live: https://workradar-sandy.vercel.app · Code: https://github.com/mohitkhandelwal77/workradar · Design: _added after design_ · How it was built: `docs/AI_WORKFLOW.md`
 
 Run locally: open the folder in VS Code and open `index.html` (or use Live Server). Nothing to install.
