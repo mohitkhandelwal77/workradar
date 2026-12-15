@@ -10,7 +10,7 @@
 | **A second Claude Code session for design** | Produced the Dashboard v9 design (`design/DESIGN.md`, `design/prototype/`). Used as a picture only; its code was never copied |
 | **Google Gemini (via Vercel)** | Writes the daily summary only. Built and tested with a pretend Gemini; the real one is tested after deploy |
 | **Chrome, driven by a test script** | Claude opened the app like a user at laptop and phone sizes and checked it |
-| **GitHub and Vercel** | GitHub: public repo `workradar` ("WorkRadar v1"), saved 16 Dec. Vercel: Mohit deploys and adds the key himself (`docs/DEPLOY.md`); live: https://workradar-sandy.vercel.app (AI key still to add) |
+| **GitHub and Vercel** | GitHub: public repo `workradar` ("WorkRadar v1"), saved 16 Dec. Vercel: Mohit deploys and adds the key himself (`docs/DEPLOY.md`); live: https://workradar-mohitkhandelwal.vercel.app (AI key still to add) |
 
 ## 2. The prompts that mattered most
 1. **Plan with the rubric.** I shared the brief, rubric and the 19 Dec deadline. *Result:* a 6-phase plan and options; I picked the engineering-manager persona and dropped the survey.

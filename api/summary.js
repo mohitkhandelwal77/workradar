@@ -97,7 +97,7 @@ module.exports = async function handler(req, res) {
     if (!verdict.ok) return res.status(502).json({ error: "failed-checks" });
     return res.status(200).json({ lines: verdict.lines, model: model });
   } catch (e) {
-    return res.status(e && e.name === "AbortError" ? 504 : 502).json({ error: "ai-unavailable" });
+    return res.status(e && e.name === "AbortError" ? 504 : 502).json({ error: "ai-unavailable", detail: String(e && e.message || "").slice(0, 40) });
   } finally {
     clearTimeout(timer);
   }
