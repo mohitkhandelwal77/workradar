@@ -21,6 +21,8 @@ Last updated: 16 Dec 2026 (session 4)
 
 - Competitor and market research written: `docs/COMPETITORS.md`, short section 6b in the PRD, ideas in `docs/FUTURE_IMPROVEMENTS.md`. Nothing new built (Mohit to decide).
 
+- Demo script `docs/DEMO.md` and 6 README screenshots (`docs/img/`, taken on the live site) added 16 Dec.
+
 ## Decisions (Mohit's unless noted)
 - Build everything first; Mohit tests once at the end from `docs/MOHIT_TEST_CHECKLIST.md` and sends all feedback together. No "next" stops between prompts.
 - Activity log + Reply: new "Activity" menu entry plus last 3 on the Dashboard; Reply = editable template wording, copy only, never sent (template, NOT the AI, so "AI only writes the summary" holds); on-leave people keep the "assign anyway?" confirm; Reply only on Slack/Email items asking the manager.
