@@ -62,6 +62,7 @@ Tools like LinearB, Swarmia and Jellyfish measure how a team ships over weeks or
 - No user survey was run; the pain points come from my own experience and desk research.
 - Changes are saved in the browser only, for one person.
 - **The AI can be busy or wrong.** Seen live: Google's model answered "busy" (503), and the app showed the ready-made summary with a small note instead of an error. Every AI line is checked against real item ids before it is shown.
+- **Priority: blocked vs due today (Mohit's rule).** Work due today comes first. A block counts at full strength only when it holds up work due today or overdue; then the blocker and the stuck item both move up, and say why in words.
 - **Blockers follow the real fix.** Moving a stuck item to someone else does not unblock it; the person it waits on has to finish. If the manager gives the blocking item to a working person, the waiting person shows as waiting (with a restart day), not stuck. If the blocking item is done, they are free.
 
 ## 9. Features (must-have vs nice-to-have)

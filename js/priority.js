@@ -21,9 +21,10 @@
     severityHigh: 20,
     severityMedium: 8,        // no label shown, just a small nudge
     productionAlert: 40,      // raised by monitoring: live customers may be affected
-    blockedBase: 25,          // someone is stuck
-    blockedPerDay: 10,        // for each full day stuck...
+    blockedBase: 10,          // someone is stuck (was 25: a block that holds up nothing due today is not the top job)
+    blockedPerDay: 5,         // for each full day stuck... (was 10)
     blockedMaxDays: 3,        // ...counted up to this many days
+    blockedDueToday: 35,      // the stuck work is due today or overdue, or finishing this item frees work due today
     blockerOnLeave: 15,       // the person we wait on is on leave
     overdue: 35,
     dueToday: 25,
@@ -101,6 +102,7 @@
           days === 0 ? "Blocked today" : "Blocked " + plural(days, "day"));
       var who = ctx.people[blockerPerson(item, ctx.byId)];
       if (who && who.today === "on leave") add(W.blockerOnLeave, who.name + " is on leave");
+      if (item.due && dayNumber(item.due) <= dayNumber(ctx.todayText)) add(W.blockedDueToday, "Stuck work is due today");
     }
 
     // Due date
@@ -127,6 +129,8 @@
     // Finishing this item frees someone else
     var frees = ctx.blockers[item.id];
     if (frees && frees.length) {
+      var holdsToday = frees.some(function (b) { return b.due && dayNumber(b.due) <= dayNumber(ctx.todayText); });
+      if (holdsToday) add(W.blockedDueToday, "Holds up work due today");
       add(W.unblocksSomeone, "Unblocks " + frees.map(function (b) {
         var o = ctx.people[b.owner];
         return (o ? o.name + " (" + b.id + ")" : b.id);

@@ -2,7 +2,7 @@
 
 **20 of 20 flow checks passed** plus the start-number and layout checks at all three sizes; priority-test.html 5 of 5.
 
-- Start: 46 items, feed 42, Top work 9, 3 blocked, risk High: pass
+- Start: 46 items, feed 42, Top work 9 (7 after the later priority change), 3 blocked, risk High: pass
 - JI-231 Assign shows Heads up, shortcut opens JI-232 picker: pass
 - JI-232 to Arjun: blocked 3 to 2, risk Medium, Kavya "Waiting for Arjun, ready Tue", toast names Kavya: pass
 - Undo from Activity (assign, done), newest step only, survives refresh: pass

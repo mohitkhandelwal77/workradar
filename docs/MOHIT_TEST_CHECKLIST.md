@@ -3,7 +3,7 @@
 Mohit decided (15 Dec): build everything first, then he runs this whole list in one go and sends all feedback at once. Claude keeps adding to it after every prompt. Claude has already tested each item in a real browser at 1440x900, 1440x800 and 390x844.
 
 ## Dashboard (Prompt 9b)
-- [ ] Click each of the 4 tiles. Each opens exactly what its number counts (Top work 9 opens "Top work" tab with 9 rows; strip says "Showing 9 top work of 42 open").
+- [ ] Click each of the 4 tiles. Each opens exactly what its number counts (Top work 7 opens "Top work" tab with 7 rows; strip says "Showing 7 top work of 42 open").
 - [ ] Click Arjun on the board, a number cell, and a workload bar: the person panel opens (filtered for a number cell).
 - [ ] Needs an owner: "Assign to Arjun", then Undo. Toast has "See on Team →".
 - [ ] "Someone else ▾", then in the panel: Reassign, Snooze till 9 am, Undo.

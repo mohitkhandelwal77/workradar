@@ -29,3 +29,4 @@ The app passes only if every check passes. Each reads: when I do X, I should see
 25. **Undo from Activity.** Each Assign, Done and Snooze step shows Undo (only the newest step per item); it restores the state and removes the step; survives a refresh.
 26. **How to read this screen** sits on the Dashboard and stays open after a redraw. Menu and titles say All work.
 27. **Reset my changes.** Activity has a Start over card: one tap asks, a second confirms; it clears assigns, done, snoozes and the log, and stays reset after a refresh.
+28. **Blocked vs due today.** With the day as it is, the top 3 are EM-3, SL-3 (due today) and JI-231 (blocked 2 days). If a blocked item were due today, it and the item blocking it move to the top and say "Stuck work is due today" / "Holds up work due today". Top work shows 7.
