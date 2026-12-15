@@ -43,8 +43,9 @@ Last updated: 16 Dec 2026 (session 4)
 - Change at least one priority weight in `WEIGHTS` in `js/priority.js` yourself and log why in `docs/AI_WORKFLOW.md`.
 - Check the "design tool" wording in `docs/AI_WORKFLOW.md` (I wrote "a second Claude Code session").
 - Answered 16 Dec: blocker rule OK (waiting, not stuck); add "Reset my changes" (built, in Activity); activity log already live and saved after refresh.
-- Real Gemini untested: needs "Ship it", then Mohit pastes `GEMINI_API_KEY` into Vercel himself, then run `tests/eval-set.md` by hand.
+- Real Gemini TESTED 15 Dec (see above); was: needs "Ship it", then Mohit pastes `GEMINI_API_KEY` into Vercel himself, then run `tests/eval-set.md` by hand.
 
 ## Next
-- Deployed: https://workradar-mohitkhandelwal.vercel.app (16 Dec). Mohit: add GEMINI_API_KEY in Vercel > Settings > Environment Variables, then Redeploy. Then Claude checks the banner says AI-written and runs `tests/eval-set.md`.
+- Live: https://workradar-mohitkhandelwal.vercel.app (new address 15 Dec). Real AI works with `GEMINI_MODEL=gemini-3.5-flash-lite` (the default `gemini-flash-latest` answered 503). Results: `tests/live-ai-results-2026-12-15.md`.
+- Open: eval case 6 (conflicting updates) by hand; case 3 wording is mild. Mohit may remove nothing else; old "sandy" domain is to be removed by him in Vercel > Domains.
 - Deadline Sat 19 Dec; PRD due Fri 18 Dec.

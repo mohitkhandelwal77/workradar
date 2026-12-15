@@ -10,6 +10,9 @@ Code: https://github.com/mohitkhandelwal77/workradar (public, note "WorkRadar v1
 5. **Deployments > the latest one > Redeploy**. The key is only read when the app starts, so this step is needed.
 6. Put the live link in `README.md` (line "Live:") and in `docs/AI_WORKFLOW.md`.
 
+## If the AI says "unavailable" (we hit this)
+The default model name `gemini-flash-latest` answered "503" (busy). Add a second variable `GEMINI_MODEL` (type Config) with a named model such as `gemini-3.5-flash-lite`, then Redeploy.
+
 ## Check it worked
 - Dashboard banner says "AI-written" (not "Ready-made"). Regenerate changes the wording.
 - Every chip in the summary opens a real item.
