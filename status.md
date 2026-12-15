@@ -17,6 +17,8 @@ Last updated: 16 Dec 2026 (session 4)
 
 - Fix round 2 (16 Dec, from Mohit's hands-on test): blockers follow the real fix (blocker given to a working person = waiting person shows WAITING with a restart day; blocker done = free; assigning the blocked item itself warns and offers the blocker). Undo button on Activity steps. "How to read this screen" on the Dashboard. "Priority feed" renamed "All work". Toast wraps on phone. "Reset my changes" in Activity. 20/20 flow checks + 15/15 reset checks, `tests/fix-round-2-results-2026-12-16.md`.
 
+- Ship it (16 Dec): public GitHub repo https://github.com/mohitkhandelwal77/workradar, commit "WorkRadar v1" (.claude, .env and design/_references left out; secret scan found nothing). `docs/DEPLOY.md` written.
+
 ## Decisions (Mohit's unless noted)
 - Build everything first; Mohit tests once at the end from `docs/MOHIT_TEST_CHECKLIST.md` and sends all feedback together. No "next" stops between prompts.
 - Activity log + Reply: new "Activity" menu entry plus last 3 on the Dashboard; Reply = editable template wording, copy only, never sent (template, NOT the AI, so "AI only writes the summary" holds); on-leave people keep the "assign anyway?" confirm; Reply only on Slack/Email items asking the manager.
@@ -44,5 +46,5 @@ Last updated: 16 Dec 2026 (session 4)
 - Real Gemini untested: needs "Ship it", then Mohit pastes `GEMINI_API_KEY` into Vercel himself, then run `tests/eval-set.md` by hand.
 
 ## Next
-- Fix round 2 is done. Waiting for Mohit's "Ship it" (or more feedback). Then Prompt 11: GitHub public repo `workradar` (note "WorkRadar v1", no secrets, `.gitignore`), Vercel deploy (Mohit pastes `GEMINI_API_KEY` himself), `docs/DEPLOY.md`, live link in README and `docs/AI_WORKFLOW.md`, then run `tests/eval-set.md` against the real AI.
+- Mohit: deploy on Vercel (steps in `docs/DEPLOY.md`), paste GEMINI_API_KEY into Vercel himself, send the live link. Then Claude puts it in README and `docs/AI_WORKFLOW.md`, and runs `tests/eval-set.md` against the real AI.
 - Deadline Sat 19 Dec; PRD due Fri 18 Dec.

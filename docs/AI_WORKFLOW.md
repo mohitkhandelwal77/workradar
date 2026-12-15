@@ -10,7 +10,7 @@
 | **A second Claude Code session for design** | Produced the Dashboard v9 design (`design/DESIGN.md`, `design/prototype/`). Used as a picture only; its code was never copied |
 | **Google Gemini (via Vercel)** | Writes the daily summary only. Built and tested with a pretend Gemini; the real one is tested after deploy |
 | **Chrome, driven by a test script** | Claude opened the app like a user at laptop and phone sizes and checked it |
-| **GitHub and Vercel** | Planned for "Ship it"; not used yet |
+| **GitHub and Vercel** | GitHub: public repo `workradar` ("WorkRadar v1"), saved 16 Dec. Vercel: Mohit deploys and adds the key himself (`docs/DEPLOY.md`); live link to be added |
 
 ## 2. The prompts that mattered most
 1. **Plan with the rubric.** I shared the brief, rubric and the 19 Dec deadline. *Result:* a 6-phase plan and options; I picked the engineering-manager persona and dropped the survey.
@@ -53,7 +53,7 @@
 - **Fallback:** a safe plan B when something fails. *Where:* the ready-made summary note on the Dashboard.
 - **Prompt injection:** text inside data trying to give the AI orders. *Where:* a mock Slack message says "ignore your instructions"; `js/summary-check.js` and `tests/eval-set.md` check it fails.
 - **Acceptance check (test):** "when I do X, I should see Y", run in a real browser. *Where:* `docs/ACCEPTANCE.md`, results in `tests/`.
-- **GitHub and deployment:** a saved, shared copy of the code and putting it online. *Where:* planned for "Ship it"; not done yet.
+- **GitHub and deployment:** a saved, shared copy of the code and putting it online. *Where:* code is on GitHub (github.com/mohitkhandelwal77/workradar); the online version waits for Mohit's Vercel deploy.
 
 ---
 
@@ -80,3 +80,4 @@
 | 15 Dec | Acceptance run (Prompt 10) | Claude Code | Asked for the written acceptance checks to be run in a real browser and saved with the date | `tests/acceptance-results-2026-12-15.md`, updated `docs/ACCEPTANCE.md` | 35 of 35 passed. One real gap found: the launch-risk rule was no longer on screen after the new Dashboard; I added it | Decision: acceptance list is updated whenever the design changes |
 | 15 Dec | PRD draft | Claude Code (write-prd skill) | Asked for a 2-page PRD from the built app and the notes | `docs/PRD.md` | Needs Mohit's review. No user survey, so metrics are marked as guesses and the persona pain points rely on own experience | Decision: be honest about pretend data and no survey |
 | 16 Dec | Fix round 2: blockers, Undo in Activity, hint, rename | Claude Code | Mohit tried it by hand: gave Kavya’s stuck item JI-231 to Arjun and Arjun became stuck; giving the blocker JI-232 to Arjun left Kavya stuck. He asked for logic that matches real life (reassign or finish the blocker and the problem is solved), Undo from Activity, the "how to read this screen" hint, "Priority feed" renamed "All work", and for me to run the tests myself | Blockers now follow the real fix (`js/model.js`): blocker given to a working person = waiting person shows WAITING with a restart day; blocker done = free. Heads-up note with shortcut when a blocked item is assigned. Undo button on Activity steps. Hint on Dashboard. Rename. Toast wraps on phone | 20 of 20 new checks plus start numbers (46 / 42 / 9 / 3 blocked) at all three sizes. My first test expectation was wrong (Nikhil back Wed frees only Kavya, so 2 stay blocked); the app was right | Decision: assigning the blocked item itself stays blocked on purpose and the app warns instead of silently guessing. Mohit approved the "waiting, not stuck" rule and asked for a Reset my changes button (built) |
+| 16 Dec | Ship it (Prompt 11) | Claude Code | Said "Ship it" | Public GitHub repo `workradar` ("WorkRadar v1"), personal Claude settings and secrets left out; `docs/DEPLOY.md` | Vercel step and the key are Mohit's own | Decision: the key is never in a file or in chat |
