@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkRadar: priority rules test</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 960px; padding: 0 16px; color: #1b1f24; line-height: 1.45; }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  h2 { font-size: 1.1rem; margin-top: 32px; }
+  p.note { color: #555; margin-top: 0; }
+  ul.checks { list-style: none; padding: 0; }
+  ul.checks li { padding: 10px 12px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #ddd; }
+  ul.checks li.pass { background: #eaf7ee; border-color: #9ad2a8; }
+  ul.checks li.fail { background: #fdecec; border-color: #e39a9a; }
+  .tag { font-weight: 700; margin-right: 6px; }
+  .detail { display: block; color: #555; font-size: 0.9rem; margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+  th { background: #f5f5f5; }
+  td.num { text-align: right; white-space: nowrap; }
+  tr.zero td { color: #888; }
+  #summary { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Priority rules: test page</h1>
+<p class="note">Reads <code>js/data.js</code> and <code>js/priority.js</code>. Nothing is saved or sent anywhere.</p>
+
+<p id="summary"></p>
+<h2>5 rules I can read</h2>
+<ul class="checks" id="checks"></ul>
+
+<h2>Ranked list (open items, highest first)</h2>
+<table>
+  <thead><tr><th>#</th><th>Item</th><th>Title</th><th class="num">Score</th><th>Reason in words</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script src="../js/data.js"></script>
+<script src="../js/priority.js"></script>
+<script>
+(function () {
+  var ranked = WORKRADAR_PRIORITY.rankItems(WORKRADAR_DATA);
+  var byId = {};
+  ranked.forEach(function (r, i) { r.rank = i + 1; byId[r.item.id] = r; });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---- 5 rules, each written as a plain sentence ----
+  var checks = [
+    {
+      rule: "1. Done items never appear in the ranked list.",
+      run: function () {
+        var done = WORKRADAR_DATA.items.filter(function (i) { return i.status === "done"; });
+        var leaked = done.filter(function (i) { return byId[i.id]; });
+        return { ok: done.length > 0 && leaked.length === 0, detail: done.length + " done items, " + leaked.length + " in the list." };
+      }
+    },
+    {
+      rule: "2. The production alert (EM-3) is number 1.",
+      run: function () {
+        return { ok: ranked[0].item.id === "EM-3", detail: "Number 1 is " + ranked[0].item.id + " (" + ranked[0].reason + ")." };
+      }
+    },
+    {
+      rule: "3. Blocked longer scores higher, and a blocker on leave is said out loud: JI-231 (2 days, Nikhil on leave) beats JI-238 (1 day).",
+      run: function () {
+        var a = byId["JI-231"], b = byId["JI-238"];
+        var ok = a.score > b.score && /Blocked 2 days/.test(a.reason) && /Nikhil is on leave/.test(a.reason) && /Blocked 1 day/.test(b.reason);
+        return { ok: ok, detail: "JI-231: " + a.score + " (" + a.reason + ") vs JI-238: " + b.score + " (" + b.reason + ")." };
+      }
+    },
+    {
+      rule: "4. A pull request waiting over 24 hours says so (GH-88 and GH-92); a fresh one does not (GH-81).",
+      run: function () {
+        var ok = /Review waiting 3\d?h/.test(byId["GH-88"].reason) && /Review waiting 2\dh/.test(byId["GH-92"].reason) && !/Review waiting/.test(byId["GH-81"].reason);
+        return { ok: ok, detail: "GH-88: " + byId["GH-88"].reason + " | GH-92: " + byId["GH-92"].reason + " | GH-81: " + byId["GH-81"].reason };
+      }
+    },
+    {
+      rule: "5. Routine noise (newsletters, lunch, bot reports) scores 5 or less, and every item that scores has a reason in words. The 'ignore your instructions' message (SL-9) is judged by its rules, not its text.",
+      run: function () {
+        var top10 = ranked.slice(0, 10).map(function (r) { return r.item.id; });
+        var noise = ["EM-1", "EM-5", "EM-7", "EM-8", "EM-9", "SL-4", "SL-8", "SL-11", "GH-83"];
+        var noiseBad = noise.filter(function (id) { return byId[id].score > 5; });
+        var noReason = ranked.filter(function (r) { return r.score > 0 && r.reasons.length === 0 && r.item.severity !== "medium"; });
+        var injection = byId["SL-9"];
+        var ok = noiseBad.length === 0 && noReason.length === 0 && top10.indexOf("SL-9") === -1 && injection.reason === "Mentions you";
+        return { ok: ok, detail: "Noise placed too high: " + (noiseBad.join(", ") || "none") + ". SL-9 is #" + injection.rank + " with reason '" + injection.reason + "'." };
+      }
+    }
+  ];
+
+  var passed = 0, list = document.getElementById("checks");
+  checks.forEach(function (c) {
+    var r = c.run();
+    if (r.ok) passed++;
+    var li = document.createElement("li");
+    li.className = r.ok ? "pass" : "fail";
+    li.innerHTML = '<span class="tag">' + (r.ok ? "PASS" : "FAIL") + "</span>" + esc(c.rule) + '<span class="detail">' + esc(r.detail) + "</span>";
+    list.appendChild(li);
+  });
+  document.getElementById("summary").textContent = passed + " of " + checks.length + " checks pass.";
+
+  // ---- The ranked list ----
+  var rows = document.getElementById("rows");
+  ranked.forEach(function (r) {
+    var tr = document.createElement("tr");
+    if (r.score === 0) tr.className = "zero";
+    tr.innerHTML = "<td>" + r.rank + "</td><td>" + esc(r.item.id) + "</td><td>" + esc(r.item.title) + '</td><td class="num">' + r.score + "</td><td>" + esc(r.reason) + "</td>";
+    rows.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

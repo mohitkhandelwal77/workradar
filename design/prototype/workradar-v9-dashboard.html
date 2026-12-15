@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>WorkRadar v9 design update</title><script src="./support.js"></script></head><body>
+<x-dc><helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0B0C0F;color:#EDEEF1}
+.app{display:flex;height:100vh;min-height:600px;overflow:hidden;background:#0B0C0F}
+.side{flex:0 0 236px;height:100%;overflow-y:auto;box-sizing:border-box;padding:22px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 10px 18px;font-weight:700;font-size:16px}.logo i{width:30px;height:30px;border-radius:9px;background:#B5D84E;display:block}
+.lab{font-size:11px;font-weight:600;letter-spacing:1.2px;color:#8B909B;padding:10px 12px 4px}
+.nv{display:flex;align-items:center;min-height:40px;flex:none;padding:0 14px;border-radius:12px;color:#A3A7B1;font-size:14px;font-weight:500}.nv em{margin-left:auto;font-style:normal;font-size:11px;padding:2px 7px;border-radius:7px;background:#1F2126;color:#A3A7B1}
+.nv.on{color:#EDEEF1;font-weight:600;background:linear-gradient(90deg,rgba(181,216,78,.16),rgba(181,216,78,.03));box-shadow:inset 3px 0 0 #B5D84E}
+.foot{margin-top:auto;flex:none;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:14px;font-size:12px;color:#A3A7B1}.foot b{color:#EDEEF1}
+main{flex:1;min-width:0;min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;margin:12px;padding:32px 36px 40px;border:1px solid #25272D;border-radius:28px;background:#111215;display:flex;flex-direction:column;gap:20px}
+.crumb{font-size:11px;font-weight:600;letter-spacing:1.2px;color:#8B909B}
+h1{margin:8px 0 0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.4px}h1 em{font-family:'Instrument Serif',serif;font-weight:400;color:#FF5A7A;font-size:32px}
+.top{display:flex;align-items:flex-end;gap:20px}.srch{margin-left:auto;width:280px;height:42px;border:1px solid #25272D;border-radius:12px;background:#17181C;display:flex;align-items:center;padding:0 14px;color:#8B909B;font-size:13px}
+.sum{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid rgba(181,216,78,.28);border-radius:16px;background:rgba(181,216,78,.06)}
+.sum .ic{width:32px;height:32px;border-radius:10px;background:#B5D84E;color:#0B0C0F;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.sum small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;color:#B5D84E}.sum p{margin:2px 0 0;font-size:14px}.sum a{margin-left:auto;white-space:nowrap;color:#B5D84E;font-size:13px;font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{padding:18px 20px;border:1px solid #25272D;border-radius:20px;background:#17181C;display:flex;flex-direction:column;gap:12px;transition:border-color 160ms ease-out,transform 160ms ease-out}.kpi:hover{border-color:#3A3D45;transform:translateY(-2px)}
+.kpi.hot{border-color:rgba(255,90,122,.45);background:rgba(255,90,122,.05)}
+.kt{display:flex;align-items:center}.kl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#A3A7B1}.go{margin-left:auto;width:26px;height:26px;border:1px solid #25272D;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8B909B;font-size:12px}
+.kb{display:flex;align-items:flex-end;gap:10px;min-width:0}.kb>div:first-child{min-width:0}.kn{font-size:40px;font-weight:600;letter-spacing:-1px;line-height:1}.tr{margin-left:6px;font-size:13px;font-weight:700}.ks{margin-top:8px;font-size:12px;line-height:1.4;color:#A3A7B1}
+.dg{margin-left:auto;flex:none;display:grid;grid-template-columns:repeat(6,7px);gap:4px}.dg i{width:7px;height:7px;border-radius:50%;display:block;animation:pop 360ms cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.row{display:grid;gap:16px}.r1{grid-template-columns:1.35fr 1fr}.r2{grid-template-columns:1fr 1.25fr}
+.card{padding:22px 24px;border:1px solid #25272D;border-radius:20px;background:#17181C;min-width:0}
+.ch2{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}.ch2 h2{margin:0;font-size:15px;font-weight:700}.ch2 p{margin:4px 0 0;font-size:12px;color:#8B909B}
+.seg{margin-left:auto;display:flex;padding:3px;border-radius:10px;background:#1F2126;font-size:12px;font-weight:600}.seg span{padding:5px 10px;border-radius:7px;color:#A3A7B1;white-space:nowrap}.seg .on{background:#2A2C33;color:#EDEEF1}
+.mhead,.mrow{display:grid;grid-template-columns:1.6fr repeat(5,1fr) .9fr;align-items:center;gap:6px}
+.mhead{padding:0 8px 10px;border-bottom:1px solid #25272D;font-size:11px;color:#8B909B}.ch{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}.ch i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px}.ch b{font-size:13px;color:#EDEEF1}
+.mrow{padding:7px 8px;border-radius:10px;transition:background 160ms ease-out}.mrow:hover{background:rgba(255,255,255,.04)}
+.who{display:flex;align-items:center;gap:10px;min-width:0}.who>span:last-child{min-width:0}.who b{display:block;font-size:13px}.who small{display:block;font-size:11px;color:#8B909B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:28px;height:28px;flex:none;border-radius:50%;color:#111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.cell{height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;animation:pop 360ms cubic-bezier(.16,1,.3,1) both}.cell.z{color:#4A4E57;background:rgba(255,255,255,.025);font-weight:500;animation:none}
+.tot{text-align:right;font-size:12px;color:#A3A7B1;white-space:nowrap}
+.big{display:flex;gap:28px;margin-bottom:14px}.big b{display:block;font-size:26px;font-weight:600;letter-spacing:-.5px}.big small{font-size:11px;color:#8B909B}
+.chart{position:relative;height:290px;display:flex;gap:8px;padding:0 0 0 30px}
+.yl{position:absolute;left:0;top:0;bottom:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#8B909B}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}.btrack{position:relative;flex:1;width:100%;border-radius:10px;background:rgba(255,255,255,.035);display:flex;align-items:flex-end}
+.bar{position:relative;width:100%;border-radius:10px;transform-origin:bottom;animation:grow 600ms cubic-bezier(.16,1,.3,1) both}@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.tip{position:absolute;top:-30px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:7px;background:#EDEEF1;color:#0B0C0F;font-size:11px;font-weight:700;white-space:nowrap}
+.bl{font-size:10px;color:#8B909B;white-space:nowrap}.bl.now{color:#FF5A7A;font-weight:700}
+.tgt{position:absolute;left:30px;right:0;border-top:1.5px dashed #B5D84E;pointer-events:none}.tgt span{position:absolute;left:4px;top:-17px;padding:0 4px;background:#17181C;font-size:10px;color:#B5D84E;font-weight:600}
+.ctr{padding:20px;border-radius:20px;background:#EDEEF1;color:#0B0C0F;display:flex;flex-direction:column;gap:10px}.ctr h2{margin:0 0 4px;font-size:15px}
+.nc{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.08)}.nt{display:flex;align-items:center;gap:8px;margin-bottom:6px}.chip{white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.5px}
+.mono{font-family:'Geist Mono',monospace;font-size:11px;color:#4A4F5A}.from{margin-left:auto;font-size:11px;color:#4A4F5A;white-space:nowrap}.nc b{font-size:14px}
+.btns{display:flex;gap:8px;margin-top:10px}.b1,.b2{height:30px;padding:0 12px;border-radius:8px;font-size:12px;font-weight:700;display:flex;align-items:center}.b1{background:#0B0C0F;color:#B5D84E}.b2{border:1px solid rgba(0,0,0,.14)}
+.fr{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #25272D}.fr:last-child{border:0}.ft{flex:1;min-width:0}.ft b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ft small{display:block;font-size:12px;margin-top:2px}
+.sc{display:flex;align-items:center;gap:8px;width:120px;font-family:'Geist Mono',monospace;font-size:11px;color:#8B909B}.st{flex:1;height:6px;border-radius:3px;background:#1F2126;overflow:hidden}.st span{display:block;height:6px;transform-origin:left;animation:grow2 600ms cubic-bezier(.16,1,.3,1) both}@keyframes grow2{from{transform:scaleX(0)}to{transform:none}}
+.new{display:inline-block;margin-left:8px;padding:1px 6px;border-radius:5px;background:#7AA2FF;color:#0B0C0F;font-size:9.5px;font-weight:800;letter-spacing:.5px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.kpi{cursor:pointer}.cellb{border:0;font-family:inherit}
+.scen{display:flex;flex-wrap:wrap;gap:8px}.sb{height:34px;padding:0 14px;border-radius:999px;border:1px solid;font-size:13px;font-weight:600;white-space:nowrap;transition:background 160ms ease-out}
+.wif{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:center;margin-top:14px}.stat{padding:10px 14px;border-radius:12px;background:#1F2126;min-width:110px}.stat small{display:block;font-size:11px;font-weight:600;letter-spacing:.8px;color:#8B909B}.stat b{font-size:22px}
+.whom{display:flex;align-items:center;gap:10px;min-width:0;border:0;background:transparent;color:inherit;text-align:left;padding:0;font-family:inherit;cursor:pointer}
+.stt{font-size:10px;font-weight:800;letter-spacing:.6px;white-space:nowrap}
+.wlr{display:grid;grid-template-columns:110px 1fr 150px;align-items:center;gap:12px;padding:7px 6px;border-radius:10px;border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer;text-align:left;width:100%}.wlr:hover{background:rgba(255,255,255,.04)}
+.wtrack{position:relative;height:12px;border-radius:6px;background:#1F2126}.wbar{height:12px;border-radius:6px;transform-origin:left;animation:grow2 600ms cubic-bezier(.16,1,.3,1) both;transition:width 420ms cubic-bezier(.16,1,.3,1)}
+.wmark{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed rgba(255,255,255,.25)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#A3A7B1;margin-top:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ur{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #25272D}
+.sug{display:flex;align-items:center;gap:8px;font-size:12px;color:#A3A7B1;white-space:nowrap}
+.btn{height:34px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid #25272D;background:transparent;color:#EDEEF1;font-family:inherit;cursor:pointer}.btn.pri{background:#B5D84E;border-color:#B5D84E;color:#0B0C0F}
+.dim{position:absolute;inset:0;background:rgba(5,6,8,.55);z-index:5;animation:fade 200ms ease-out both}@keyframes fade{from{opacity:0}}
+.drawer{position:absolute;top:12px;right:12px;bottom:12px;width:460px;max-width:calc(100% - 24px);overflow:hidden;z-index:6;border:1px solid #2E3038;border-radius:24px;background:#141519;box-shadow:-20px 0 60px rgba(0,0,0,.5);display:flex;flex-direction:column;animation:slide 320ms cubic-bezier(.16,1,.3,1) both}@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dh{padding:22px 24px 16px;border-bottom:1px solid #25272D}.db{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px 24px}.dh{flex:none}
+.gh{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:1px}
+.ir{padding:12px 14px;border:1px solid #25272D;border-radius:14px;background:#17181C;margin-bottom:8px}
+.irt{display:flex;align-items:center;gap:8px;font-size:11px;color:#8B909B}.irt .mono{color:#A3A7B1}
+.pill{display:inline-flex;align-items:center;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.5px}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.ab{height:30px;padding:0 10px;border-radius:8px;border:1px solid #2E3038;background:#1F2126;color:#EDEEF1;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
+.menu{margin-top:8px;border:1px solid #2E3038;border-radius:12px;background:#1B1C21;padding:6px;animation:fade 200ms ease-out both;transform-origin:top}
+.mi{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:#EDEEF1;font-family:inherit;text-align:left;cursor:pointer}.mi:hover{background:rgba(255,255,255,.05)}
+.toast{position:absolute;left:50%;bottom:28px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#EDEEF1;color:#0B0C0F;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;animation:fade 200ms ease-out both}
+.wlr .stt{text-align:right}
+
+.wp{transition:transform 110ms cubic-bezier(.34,1.3,.64,1)}.wp:active{transform:scale(.96)}
+
+.navs{display:contents}.mfoot{display:none}
+@media (max-width:760px){
+.app{flex-direction:column;height:100vh;min-height:0}
+.side{flex:none;height:auto;overflow:visible;padding:12px 14px 8px;gap:8px;border-bottom:1px solid #25272D}
+.logo{padding:0;font-size:15px}.logo i{width:26px;height:26px}
+.hide-p{display:none!important}
+.navs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}.navs::-webkit-scrollbar{display:none}
+.nv{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #25272D;font-size:13px;white-space:nowrap;gap:6px}.nv em{margin-left:6px}.nv.on{box-shadow:none;border-color:#B5D84E;background:rgba(181,216,78,.12)}
+main{margin:0;padding:18px 14px 28px;border:0;border-radius:0;gap:16px;scrollbar-gutter:auto}
+.top{flex-direction:column;align-items:stretch;gap:12px}.srch{margin:0;width:auto;box-sizing:border-box}
+h1{font-size:21px}h1 em{font-size:24px}.crumb{font-size:10px;letter-spacing:.8px}
+.sum{flex-wrap:wrap;padding:12px 14px}.sum a{margin-left:0}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px}.kn{font-size:32px}.dg{display:none}.go{width:22px;height:22px}.kl{font-size:10px}
+.row.r1,.row.r2{grid-template-columns:1fr}
+.card{padding:16px}.wif{grid-template-columns:1fr 1fr}.wif>div:last-child{grid-column:1/-1}
+.mhead{display:none}
+.mrow{grid-template-columns:repeat(5,1fr);row-gap:8px;padding:10px 6px;border-bottom:1px solid #25272D;border-radius:0}
+.mrow .whom{grid-column:1/-1}.mrow .tot{display:none}
+.cell{height:44px;flex-direction:column;gap:1px;font-size:14px}.cell::before{content:attr(data-l);font-size:9px;font-weight:600;color:#8B909B;white-space:nowrap}
+.wlr{grid-template-columns:96px 1fr;row-gap:4px}.wlr>span:last-child{grid-column:2;justify-content:flex-start!important}
+.ur{grid-template-columns:1fr!important}.ur>span:last-child{flex-wrap:wrap}.ur b{white-space:normal!important}.sug{white-space:normal}
+.btn{height:40px;flex:1}.ab{height:36px}.sb{height:38px}
+.drawer{inset:0;width:auto;max-width:none;border-radius:0;border:0;animation:up 320ms cubic-bezier(.16,1,.3,1) both}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.dh{padding:16px}.db{padding:6px 16px 24px}
+.toast{bottom:16px;max-width:calc(100% - 32px);white-space:normal}
+.fr .sc{width:72px}.nc .from{display:none}
+.mfoot{display:block;padding:8px 0 4px;text-align:center;font-size:12px;color:#8B909B}.mfoot b{color:#EDEEF1}
+}
+</style></helmet>
+<div class="app" style="position:relative">
+<nav class="side"><div class="logo"><i></i>WorkRadar</div><div class="lab hide-p">WORKSPACE</div><div class="navs"><div class="nv on"><span>Dashboard</span></div><div class="nv"><span>Priority feed</span><em>42</em></div><div class="nv"><span>Needs you</span><em>4</em></div><div class="nv"><span>Done</span><em>4</em></div><div class="nv"><span>Team</span><em>8</em></div><div class="nv"><span>Search</span><em>Ctrl K</em></div>
+</div><div class="lab hide-p" style="margin-top:12px">SOURCES · DEMO DATA</div><div class="hide-p"><div class="nv" style="min-height:34px;font-size:13px"><i style="width:8px;height:8px;border-radius:50%;background:#8AA2FF;margin-right:10px"></i><span>Slack</span><em style="background:transparent">12</em></div><div class="nv" style="min-height:34px;font-size:13px"><i style="width:8px;height:8px;border-radius:50%;background:#2DD4BF;margin-right:10px"></i><span>Jira</span><em style="background:transparent">11</em></div><div class="nv" style="min-height:34px;font-size:13px"><i style="width:8px;height:8px;border-radius:50%;background:#FFB547;margin-right:10px"></i><span>GitHub</span><em style="background:transparent">9</em></div><div class="nv" style="min-height:34px;font-size:13px"><i style="width:8px;height:8px;border-radius:50%;background:#F472B6;margin-right:10px"></i><span>Email</span><em style="background:transparent">10</em></div><div style="margin-top:14px;padding:14px;border:1px solid rgba(181,216,78,.28);border-radius:16px;background:rgba(181,216,78,.07)"><b style="display:block;font-size:13px">UPI AutoPay · Thu 17 Dec</b><small style="display:block;margin-top:4px;font-size:12px;color:#A3A7B1">4 of 14 tasks done</small><div style="display:flex;gap:3px;margin-top:10px"><i style="flex:1;height:5px;border-radius:3px;background:#B5D84E"></i><i style="flex:1;height:5px;border-radius:3px;background:#B5D84E"></i><i style="flex:1;height:5px;border-radius:3px;background:#B5D84E"></i><i style="flex:1;height:5px;border-radius:3px;background:#B5D84E"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i><i style="flex:1;height:5px;border-radius:3px;background:#2A2C33"></i></div><div style="display:flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;color:#A3A7B1"><span class="av" style="width:20px;height:20px;font-size:10px;background:#F9A8D4">K</span><span class="av" style="width:20px;height:20px;font-size:10px;background:#6EE7B7">R</span><span class="av" style="width:20px;height:20px;font-size:10px;background:#FDBA74">M</span><span style="margin-left:6px">3 blocked</span></div></div></div><div class="foot hide-p">Built by <b>Mohit Khandelwal</b></div></nav>
+<main>
+<div class="top"><div><div class="crumb">MON 14 DEC · 9:00 AM · PAYMENTS TEAM · LAST SYNCED 6 MIN AGO</div><h1>Payments is <em>at risk</em>: an alert has no owner and {{blockedN}} people are stuck.</h1></div><div class="srch">Search work…</div></div>
+<div class="sum"><span class="ic">✦</span><div><small>AI SUMMARY</small><p>Alert EM-3 has no owner · 3 blocked, Farhan's staging fix frees 2 of them · you owe 2 answers today</p></div><a>Read all 5 lines →</a></div>
+<div class="grid4"><sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="kpi" onClick="{{k.go}}" style="border-color:{{k.hot}};background:{{k.hbg}}"><div class="kt"><span class="kl">{{k.l}}</span><span class="go">↗</span></div><div class="kb"><div><span class="kn">{{k.n}}</span><span class="tr" style="color:{{k.tc}}">{{k.tr}}</span><div class="ks">{{k.sub}}</div></div><div class="dg"><sc-for list="{{k.dots}}" as="d" hint-placeholder-count="24"><i style="background:{{d.c}};animation-delay:{{d.d}}"></i></sc-for></div></div></div></sc-for></div>
+<div class="card"><div class="ch2"><div><h2>What if…</h2><p>Test a change before you make it. The board, workload and tiles update.</p></div></div>
+<div class="scen"><sc-for list="{{scen}}" as="c" hint-placeholder-count="3"><button class="sb wp" onClick="{{c.go}}" style="background:{{c.bg}};color:{{c.ink}};border-color:{{c.bd}}">{{c.l}}</button></sc-for></div>
+<div class="wif"><div class="stat"><small>PEOPLE STUCK</small><b>{{blockedN}}</b></div><div class="stat"><small>LAUNCH RISK</small><b style="color:{{riskC}}">{{risk}}</b></div><div style="font-size:13px;line-height:1.5;color:#A3A7B1">{{scenNote}}</div></div></div>
+<div class="row r1">
+<div class="card"><div class="ch2"><div><h2>Team progress</h2><p>Open work by stage · click a person or a number</p></div></div>
+<div class="mhead"><span>Person · 8</span><sc-for list="{{heads}}" as="h" hint-placeholder-count="5"><span class="ch"><span><i style="background:{{h.c}}"></i>{{h.l}}</span><b>{{h.n}}</b></span></sc-for><span style="text-align:right">Open</span></div>
+<sc-for list="{{board}}" as="p" hint-placeholder-count="8"><div class="mrow" style="background:{{p.rowBg}}"><button class="whom" onClick="{{p.pick}}"><span class="av" style="background:{{p.bg}}">{{p.i}}</span><span style="min-width:0"><b style="display:block;font-size:13px">{{p.name}}</b><small style="display:block;font-size:11px;color:#8B909B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.role}}</small></span></button><sc-for list="{{p.cells}}" as="x" hint-placeholder-count="5"><button class="cell cellb" data-l="{{x.l}}" aria-label="{{x.l}}" onClick="{{x.go}}" style="background:{{x.bg}};color:{{x.c}};cursor:{{x.cur}};font-weight:{{x.fw}};box-shadow:{{x.ring}}">{{x.n}}</button></sc-for><span class="tot">{{p.total}}</span></div></sc-for>
+</div>
+<div class="card"><div class="ch2"><div><h2>Workload</h2><p>Points = priority × days of work left · click a person to rebalance</p></div></div>
+<sc-for list="{{wl}}" as="w" hint-placeholder-count="8"><button class="wlr" onClick="{{w.pick}}"><span class="whom" style="cursor:inherit"><span class="av" style="width:24px;height:24px;font-size:11px;background:{{w.bg}}">{{w.i}}</span><b style="font-size:13px">{{w.name}}</b></span><span class="wtrack"><span class="wmark" style="left:30%"></span><span class="wmark" style="left:66%"></span><span class="wbar" style="display:block;width:{{w.w}}%;background:{{w.col}}"></span></span><span style="display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:11px;color:#A3A7B1;white-space:nowrap">{{w.txt}}<span class="stt" style="color:{{w.col}}">{{w.st}}</span></span></button></sc-for>
+<div class="legend"><span><i style="background:#10B981"></i>Free</span><span><i style="background:#7AA2FF"></i>Busy (9+)</span><span><i style="background:#FFB547"></i>Overloaded (20+ or 5 items)</span><span><i style="background:#FF5A7A"></i>Stuck (blocked)</span><span><i style="background:#A3A7B1"></i>Away</span></div>
+</div></div>
+<div class="card"><div class="ch2"><div><h2>Needs an owner · {{unN}}</h2><p>Real work nobody owns. Suggested person: same skill first, then the lightest load.</p></div></div>
+<sc-for list="{{un}}" as="u" hint-placeholder-count="3"><div><div class="ur" style="grid-template-columns:1fr auto"><span style="min-width:0"><span class="irt"><i style="width:7px;height:7px;border-radius:50%;background:{{u.srcC}}"></i><span class="mono">{{u.id}}</span>· {{u.src}}<span class="pill" style="display:{{u.hasDue}};color:{{u.dueC}};background:rgba(255,255,255,.06)">{{u.due}}</span></span><b style="display:block;font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{u.title}}</b><span class="sug" style="margin-top:6px"><span class="av" style="width:20px;height:20px;font-size:10px;background:{{u.bestBg}}">{{u.bestI}}</span>Suggested: <b style="color:#EDEEF1">{{u.best}}</b> · {{u.bestWhy}}</span></span><span style="display:flex;gap:8px"><button class="btn pri wp" onClick="{{u.bestGo}}">Assign to {{u.best}}</button><button class="btn wp" onClick="{{u.toggle}}">Someone else ▾</button></span></div>
+<sc-if value="{{u.menuOpen}}" hint-placeholder-val="{{ false }}"><div class="menu" style="margin:-4px 0 10px auto;max-width:420px"><sc-for list="{{u.cands}}" as="c" hint-placeholder-count="5"><button class="mi" onClick="{{c.go}}" style="opacity:{{c.dim}}"><span class="av" style="width:24px;height:24px;font-size:11px;background:{{c.bg}}">{{c.i}}</span><b style="font-size:13px">{{c.name}}</b><span style="margin-left:auto;font-size:11px;color:{{c.tone}};white-space:nowrap">{{c.why}}</span></button></sc-for></div></sc-if></div></sc-for>
+<sc-if value="{{allOwned}}" hint-placeholder-val="{{ false }}"><div style="padding:16px 0;color:#A3A7B1;font-size:13px">✓ All real work has an owner.</div></sc-if>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:#8B909B">18 more have no owner but are FYI messages, so they don't need one.<button class="ab" onClick="{{toggleFyi}}">{{fyiBtn}}</button></div><div style="margin-top:8px;font-size:12px;line-height:1.5;color:#8B909B">{{fyiTxt}}</div>
+</div>
+<div class="row r2"><div class="ctr"><h2>Needs you · 4</h2><div class="nc"><div class="nt"><span class="chip" style="color:#B4203F;background:rgba(255,90,122,.16)">ACT NOW</span><span class="mono">EM-3</span><span class="from">Monitoring</span></div><b>ALERT: Payment callback failures up 4%</b><div class="btns"><span class="b1">Open</span><span class="b2">Snooze 1 h</span></div></div><div class="nc"><div class="nt"><span class="chip" style="color:#2A4BC4;background:rgba(122,162,255,.2)">TODAY</span><span class="mono">SL-3</span><span class="from">Arjun</span></div><b>Approve the launch checklist</b><div class="btns"><span class="b1">Open</span><span class="b2">Snooze 1 h</span></div></div><div class="nc"><div class="nt"><span class="chip" style="color:#4D6B00;background:rgba(181,216,78,.25)">ANSWER</span><span class="mono">EM-4</span><span class="from">Sneha (Product)</span></div><b>Go / no-go for Thursday</b><div class="btns"><span class="b1">Open</span><span class="b2">Snooze 1 h</span></div></div></div><div class="card"><div class="ch2"><div><h2>Top of the priority feed</h2><p>Ranked by rules, not AI</p></div></div><div class="fr"><span class="av" style="background:#FF5A7A">!</span><span class="ft"><b>ALERT: Payment callback failures up 4% in the last hour</b><small style="color:#FF5A7A">Critical · Production alert · No owner</small></span><span class="sc"><span class="st"><span style="width:100%;background:#FF5A7A"></span></span>90</span></div><div class="fr"><span class="av" style="background:#F9A8D4">K</span><span class="ft"><b>Mandate creation API returns 500 for recurring plans</b><small style="color:#FFB547">Kavya · Blocked 2 days · Nikhil is on leave</small></span><span class="sc"><span class="st"><span style="width:91%;background:#FFB547"></span></span>82</span></div><div class="fr"><span class="av" style="background:#FDBA74">M</span><span class="ft"><b>Regression run cannot start: staging build is broken</b><small style="color:#FFB547">Meghna · Blocked 1 day · Due tomorrow</small></span><span class="sc"><span class="st"><span style="width:71%;background:#FFB547"></span></span>64</span></div><div class="fr"><span class="av" style="background:#B5D84E">Y</span><span class="ft"><b>Can you approve the launch checklist?</b><small style="color:#B5D84E">Due today · Mentions you · Needs your answer</small></span><span class="sc"><span class="st"><span style="width:64%;background:#B5D84E"></span></span>58</span></div><div class="fr"><span class="av" style="background:#6EE7B7">R</span><span class="ft"><b>Mandate screen cannot call the bank sandbox</b><small style="color:#FFB547">Rohan · Blocked 1 day</small></span><span class="sc"><span class="st"><span style="width:62%;background:#FFB547"></span></span>56</span></div></div></div>
+<div class="mfoot">Built by <b>Mohit Khandelwal</b></div>
+</main>
+<sc-if value="{{hasPanel}}" hint-placeholder-val="{{ false }}"><div class="dim" onClick="{{closePanel}}"></div>
+<aside class="drawer" aria-label="Person"><div class="dh"><div style="display:flex;align-items:center;gap:12px"><span class="av" style="width:44px;height:44px;font-size:16px;background:{{P.bg}}">{{P.i}}</span><div style="min-width:0"><b style="display:block;font-size:17px">{{P.name}}</b><small style="font-size:12px;color:#8B909B">{{P.role}}</small></div><span class="pill" style="margin-left:auto;color:{{P.stC}};border:1.5px solid {{P.stC}}">{{P.st}}</span><button class="ab" onClick="{{closePanel}}" aria-label="Close">✕</button></div>
+<div style="display:flex;gap:16px;margin-top:14px;font-size:12px;color:#A3A7B1"><span>{{P.count}}</span><span>Workload {{P.load}}</span><span style="margin-left:auto;color:#EDEEF1;font-weight:600">{{P.title}}</span><button class="ab" onClick="{{P.showAll}}" style="display:{{P.all}};height:24px">Show all</button></div></div>
+<div class="db"><sc-for list="{{P.groups}}" as="g" hint-placeholder-count="2"><div class="gh" style="color:{{g.c}}"><i style="width:7px;height:7px;border-radius:50%;background:{{g.c}}"></i>{{g.l}} · {{g.n}}</div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2"><div class="ir"><div class="irt"><i style="width:7px;height:7px;border-radius:50%;background:{{r.srcC}}"></i><span class="mono">{{r.id}}</span>· {{r.src}}<span class="pill" style="margin-left:auto;display:{{r.hasDue}};color:{{r.dueC}};background:rgba(255,255,255,.06)">Due {{r.due}}</span></div><b style="display:block;margin-top:6px;font-size:14px;line-height:1.35">{{r.title}}</b><small style="display:{{r.hasNote}};margin-top:4px;font-size:12px;color:{{r.noteC}}">{{r.note}}</small>
+<div class="acts"><button class="ab wp" onClick="{{r.toggle}}" style="display:{{r.live}}">Reassign ▾</button><button class="ab wp" onClick="{{r.snooze}}" style="display:{{r.live}}">Snooze till 9 am</button><button class="ab wp" onClick="{{r.open}}" style="margin-left:auto">Open →</button></div>
+<sc-if value="{{r.menuOpen}}" hint-placeholder-val="{{ false }}"><div class="menu"><sc-for list="{{r.cands}}" as="c" hint-placeholder-count="5"><button class="mi" onClick="{{c.go}}" style="opacity:{{c.dim}}"><span class="av" style="width:24px;height:24px;font-size:11px;background:{{c.bg}}">{{c.i}}</span><b style="font-size:13px">{{c.name}}</b><span style="margin-left:auto;font-size:11px;color:{{c.tone}};white-space:nowrap">{{c.why}}</span></button></sc-for></div></sc-if></div></sc-for></sc-for>
+<sc-if value="{{P.empty}}" hint-placeholder-val="{{ false }}"><div style="padding:30px 0;text-align:center;color:#A3A7B1;font-size:13px">Nothing here right now.</div></sc-if></div></aside></sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toast}}<button onClick="{{undo}}" style="display:{{hasUndo}};border:0;background:transparent;color:#2A4BC4;font-weight:800;font-family:inherit;cursor:pointer">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { panel: null, owners: {}, hidden: {}, assigned: {}, menu: null, scen: null, toast: null, last: null, showFyi: false }; }
+flash(msg, undo) { clearTimeout(this._t); this.setState({ toast: msg, last: undo || null }); this._t = setTimeout(() => this.setState({ toast: null, last: null }), 5000); }
+renderVals() {
+const s = this.state;
+const C = { red: '#FF5A7A', amber: '#FFB547', lime: '#B5D84E', blue: '#7AA2FF', violet: '#C4B5FD', green: '#10B981', muted: '#A3A7B1' };
+const PC = { arjun: '#93C5FD', kavya: '#F9A8D4', rohan: '#6EE7B7', ishaan: '#C4B5FD', meghna: '#FDBA74', farhan: '#67E8F9', tara: '#FDE047', nikhil: '#CBD5E1', mohit: '#B5D84E' };
+const SRC = { Slack: '#8AA2FF', Jira: '#2DD4BF', GitHub: '#FFB547', Email: '#F472B6' };
+const PEOPLE = [['arjun', 'Arjun', 'Backend lead', 'backend'], ['kavya', 'Kavya', 'Backend', 'backend'], ['rohan', 'Rohan', 'Frontend', 'frontend'], ['ishaan', 'Ishaan', 'Frontend', 'frontend'], ['meghna', 'Meghna', 'QA', 'qa'], ['farhan', 'Farhan', 'DevOps', 'devops'], ['tara', 'Tara', 'Design', 'design'], ['nikhil', 'Nikhil', 'Backend', 'backend']];
+const name = (id) => (PEOPLE.find((p) => p[0] === id) || [id, id])[1];
+// id, source, owner, stage, title, due, score, effort, skill, note
+const ITEMS = [
+['GH-88', 'GitHub', 'arjun', 'review', 'AutoPay retry logic for failed debits', 'Tue', 47, 1, 'backend', 'PR waiting 30 h for review'],
+['JI-260', 'Jira', 'arjun', 'todo', 'Rate-limit the mandate status endpoint', '', 0, .25, 'backend', ''],
+['JI-228', 'Jira', 'arjun', 'done', 'Mandate cancel webhook', '', 0, 0, 'backend', 'Closed Fri'],
+['JI-231', 'Jira', 'kavya', 'blocked', 'Mandate creation API returns 500 for recurring plans', 'Wed', 82, 3, 'backend', 'Blocked 2 days · waits on Nikhil (JI-232)'],
+['JI-251', 'Jira', 'kavya', 'progress', 'Refund-on-cancel flow: is it fixed?', '', 20, .25, 'backend', ''],
+['GH-90', 'GitHub', 'kavya', 'progress', 'Rename config constants for clarity', '', 0, .25, 'backend', ''],
+['GH-85', 'GitHub', 'kavya', 'done', 'Mandate amount validation', '', 0, 0, 'backend', 'Merged Fri'],
+['JI-238', 'Jira', 'rohan', 'blocked', 'Mandate screen cannot call the bank sandbox', 'Wed', 56, .5, 'frontend', 'Blocked 1 day · waits on Farhan (sandbox key)'],
+['GH-86', 'GitHub', 'rohan', 'done', 'AutoPay settings toggle', '', 0, 0, 'frontend', 'Merged Fri'],
+['GH-92', 'GitHub', 'ishaan', 'review', 'Mandate approval screen UI', '', 27, .5, 'frontend', 'PR waiting 26 h for review'],
+['GH-81', 'GitHub', 'ishaan', 'review', 'Fix spacing on the payments list', '', 0, .25, 'frontend', ''],
+['JI-252', 'Jira', 'ishaan', 'progress', 'Empty state for no mandates', 'Tue', 8, .25, 'frontend', ''],
+['JI-240', 'Jira', 'meghna', 'blocked', 'Regression run cannot start: staging build is broken', 'Tue', 64, .5, 'qa', 'Blocked 1 day · waits on Farhan (GH-94)'],
+['GH-82', 'GitHub', 'meghna', 'review', 'Add AutoPay cases to the test suite', '', 0, .25, 'qa', ''],
+['GH-94', 'GitHub', 'farhan', 'review', 'Fix staging build: wrong config path', '', 35, .5, 'devops', 'Unblocks Meghna (JI-240)'],
+['JI-246', 'Jira', 'farhan', 'progress', 'Load-test sign-off for AutoPay', 'Today', 46, .5, 'devops', 'Due today'],
+['GH-87', 'GitHub', 'farhan', 'progress', 'Tidy CI cache settings', '', 0, .25, 'devops', ''],
+['JI-245', 'Jira', 'tara', 'progress', 'Finalise AutoPay release notes', 'Today', 34, .25, 'design', 'Due today'],
+['JI-225', 'Jira', 'tara', 'done', 'Mandate screen final designs', '', 0, 0, 'design', 'Closed Fri'],
+['JI-232', 'Jira', 'nikhil', 'progress', 'Bank-callback handler change', 'Tue', 45, 1, 'backend', 'Kavya waits on this · Nikhil on leave'],
+['EM-3', 'Email', null, 'todo', 'ALERT: Payment callback failures up 4% in the last hour', 'Now', 90, 2, 'backend', 'Critical · production alert'],
+['JI-250', 'Jira', null, 'todo', 'Update AutoPay FAQ for the support team', 'Wed', 14, .25, 'design', ''],
+['JI-261', 'Jira', null, 'todo', 'Tidy the README of payments-core', '', 0, .25, 'backend', '']];
+const sc = s.scen;
+const items = ITEMS.filter((r) => !s.hidden[r[0]]).map((r) => {
+let owner = s.owners[r[0]] !== undefined ? s.owners[r[0]] : r[2]; let stage = r[3], note = r[9];
+if (sc === 'nikhil' && r[0] === 'JI-231') { stage = 'progress'; note = 'Waiting till Wed: Nikhil is back'; }
+if (sc === 'farhan' && owner === 'farhan' && stage !== 'done') { note = 'Stalled: Farhan is out sick'; }
+return { id: r[0], src: r[1], owner, stage, title: r[4], due: r[5], score: r[6], effort: r[7], skill: r[8], note };
+});
+const leave = (id) => id === 'nikhil' ? sc !== 'nikhil' : (id === 'farhan' && sc === 'farhan');
+const STAGES = [['blocked', 'Blocked', C.red, 'rgba(255,90,122,.16)'], ['todo', 'Not started', C.muted, 'rgba(255,255,255,.07)'], ['progress', 'In progress', C.blue, 'rgba(122,162,255,.16)'], ['review', 'In review', C.violet, 'rgba(196,181,253,.16)'], ['done', 'Done', C.green, 'rgba(16,185,129,.16)']];
+const stall = (it) => sc === 'farhan' && (it.owner === 'farhan' || ['JI-240', 'JI-238'].includes(it.id)) && it.stage !== 'done';
+const work = {};
+PEOPLE.forEach(([id]) => {
+const mine = items.filter((i) => i.owner === id && i.stage !== 'done');
+const count = mine.length, load = Math.round(mine.reduce((a, i) => a + i.score * i.effort, 0) / 10);
+const blocked = mine.some((i) => i.stage === 'blocked') || (sc === 'farhan' && ['meghna', 'rohan'].includes(id));
+const st = leave(id) ? 'AWAY' : blocked ? 'STUCK' : (count >= 5 || load >= 20) ? 'OVERLOADED' : load >= 9 ? 'BUSY' : 'FREE';
+work[id] = { count, load, st };
+});
+const stCol = { AWAY: C.muted, STUCK: C.red, OVERLOADED: C.amber, BUSY: C.blue, FREE: C.green };
+const openPanel = (p) => () => this.setState({ panel: p, menu: null });
+const assign = (itemId, pid, prev) => () => {
+const owners = { ...this.state.owners, [itemId]: pid }; const assigned = { ...this.state.assigned, [itemId]: true };
+this.setState({ owners, assigned, menu: null });
+this.flash((prev ? 'Reassigned ' : 'Assigned ') + itemId + ' to ' + name(pid), () => { const o = { ...this.state.owners }; const a = { ...this.state.assigned }; delete o[itemId]; delete a[itemId]; this.setState({ owners: o, assigned: a }); });
+};
+const cands = (it) => PEOPLE.filter((p) => p[0] !== it.owner).map((p) => { const w = work[p[0]]; const add = Math.round(it.score * it.effort / 10); const away = leave(p[0]); const after = away ? 'AWAY' : w.st === 'STUCK' ? 'STUCK' : (w.count + 1 >= 5 || w.load + add >= 20) ? 'OVERLOADED' : w.load + add >= 9 ? 'BUSY' : 'FREE'; return { id: p[0], name: p[1], fit: p[3] === it.skill, away, load: w.load, after }; })
+.sort((a, b) => (a.away - b.away) || (b.fit - a.fit) || ((a.after === 'STUCK') - (b.after === 'STUCK')) || (a.load - b.load))
+.map((c, i) => ({ ...c, i: c.name[0], bg: PC[c.id], why: (c.away ? 'Away' : (c.fit ? 'Same skill' : 'Other skill') + ' · ' + c.after.toLowerCase() + ' after'), tone: stCol[c.after], best: i === 0 && !c.away ? 'flex' : 'none', go: assign(it.id, c.id, it.owner), dim: c.away ? '.45' : '1' }));
+const row = (it) => { const stg = STAGES.find((x) => x[0] === it.stage); return { ...it, live: it.stage === 'done' ? 'none' : 'inline-flex', srcC: SRC[it.src], stageL: stg[1], stageC: stg[2], stageBg: stg[3], hasDue: it.due ? 'inline-flex' : 'none', dueC: it.due === 'Now' || it.due === 'Today' ? C.red : C.muted, noteC: stall(it) || it.stage === 'blocked' ? C.red : C.muted, hasNote: it.note ? 'block' : 'none', menuOpen: s.menu === it.id, cands: cands(it), toggle: () => this.setState({ menu: s.menu === it.id ? null : it.id }), snooze: () => { this.setState({ hidden: { ...this.state.hidden, [it.id]: true }, menu: null }); this.flash('Snoozed ' + it.id + ' till tomorrow 9 am', () => { const h = { ...this.state.hidden }; delete h[it.id]; this.setState({ hidden: h }); }); }, open: () => this.flash('Opens ' + it.id + ' in the priority feed') }; };
+// board
+const board = PEOPLE.map(([id, nm, role]) => { const mine = items.filter((i) => i.owner === id); const w = work[id]; return { id, name: nm, role: leave(id) ? (id === 'farhan' ? 'Out sick today' : 'On leave') : role, i: nm[0], bg: PC[id], rowBg: w.st === 'STUCK' ? 'rgba(255,90,122,.06)' : 'transparent', on: s.panel && s.panel.id === id ? 'rgba(181,216,78,.10)' : '', st: w.st, stC: stCol[w.st], pick: openPanel({ id }),
+cells: STAGES.map(([k, l, c, bg]) => { const n = mine.filter((i) => i.stage === k).length; return { l, n: n || '–', c: n ? c : '#4A4E57', bg: n ? bg : 'rgba(255,255,255,.025)', cur: n ? 'pointer' : 'default', fw: n ? 700 : 500, ring: s.panel && s.panel.id === id && s.panel.stage === k ? '0 0 0 2px ' + c : 'none', go: n ? openPanel({ id, stage: k }) : () => {} }; }),
+total: mine.filter((i) => i.stage !== 'done').length + ' open' }; });
+const heads = STAGES.map(([k, l, c]) => ({ l, c, n: items.filter((i) => i.stage === k && i.owner).length }));
+// workload
+const maxL = 30;
+const wl = PEOPLE.map(([id, nm]) => { const w = work[id]; return { name: nm, i: nm[0], bg: PC[id], w: Math.max(3, Math.min(100, Math.round(w.load / maxL * 100))), col: stCol[w.st], st: w.st, txt: w.load + (w.load === 1 ? ' pt · ' : ' pts · ') + w.count + (w.count === 1 ? ' item' : ' items'), pick: openPanel({ id }) }; });
+// unowned
+const un = items.filter((i) => !i.owner).map((it) => { const c = cands(it); const best = c[0]; return { ...row(it), best: best.name, bestI: best.i, bestBg: best.bg, bestWhy: best.why, bestGo: best.go, sc: it.score }; });
+// panel
+let P = null;
+if (s.panel) { const id = s.panel.id; const w = work[id]; const p = PEOPLE.find((x) => x[0] === id); const mine = items.filter((i) => i.owner === id && (!s.panel.stage || i.stage === s.panel.stage));
+const groups = STAGES.filter(([k]) => mine.some((i) => i.stage === k)).map(([k, l, c]) => ({ l, c, n: mine.filter((i) => i.stage === k).length, rows: mine.filter((i) => i.stage === k).map(row) }));
+P = { name: p[1], role: leave(id) ? p[2] + ' · on leave' : p[2], i: p[1][0], bg: PC[id], st: w.st, stC: stCol[w.st], load: w.load + ' pts', count: w.count + ' open', title: s.panel.stage ? STAGES.find((x) => x[0] === s.panel.stage)[1] + ' · ' + mine.length : 'All work · ' + mine.length, groups, empty: mine.length === 0, all: s.panel.stage ? 'inline' : 'none', showAll: openPanel({ id }) }; }
+const blockedN = PEOPLE.filter(([id]) => work[id].st === 'STUCK').length;
+const risk = blockedN >= 3 ? ['High', C.red] : blockedN ? ['Medium', C.amber] : ['Low', C.green];
+const SC = [[null, 'Today as it is'], ['nikhil', 'Nikhil is back on Wednesday'], ['farhan', 'Farhan is out sick today']];
+return {
+kpis: [['Top work today', '9', '▲ 2', C.amber, '3 due today · scored 45+', 9, C.lime], ['Needs you now', '4', '▼ 1', C.green, '1 live alert · 3 answers', 4, C.blue], ['Who is blocked', String(blockedN), blockedN > 1 ? '▲ ' + (blockedN - 1) : '▼ 0', C.red, 'vs 1 on Friday', blockedN, C.red], ['Done since Friday', '4', '—', C.muted, 'merged or closed', 4, C.green]]
+.map(([l, n, tr, tc, sub, k, dc], j) => ({ l, n, tr, tc, sub, hot: j === 2 ? 'rgba(255,90,122,.45)' : '#25272D', hbg: j === 2 ? 'rgba(255,90,122,.05)' : '#17181C', dots: Array.from({ length: 24 }, (_, x) => ({ c: x < k ? dc : 'rgba(255,255,255,.08)', d: x * 18 + 'ms' })), go: () => this.flash(['Opens the priority feed', 'Opens Needs you', 'Opens the feed on the Blocked tab', 'Opens the Done list'][j]) })),
+scen: SC.map(([k, l]) => ({ l, bg: sc === k ? '#B5D84E' : 'transparent', ink: sc === k ? '#0B0C0F' : '#EDEEF1', bd: sc === k ? '#B5D84E' : '#25272D', go: () => this.setState({ scen: k }) })),
+blockedN: String(blockedN), risk: risk[0], riskC: risk[1], scenNote: sc === 'nikhil' ? 'Kavya is no longer stuck: JI-231 waits till Wednesday. Rohan and Meghna still wait on Farhan.' : sc === 'farhan' ? 'Farhan\'s 3 items stall, so Rohan and Meghna stay stuck longer. Hand GH-94 to Arjun to keep Thursday.' : 'Pick a scenario: the board, workload and tiles below update.',
+heads, board, wl, un, unN: String(un.length), fyiTxt: s.showFyi ? 'Standup notes, birthday wish, team lunch, digests, webinar invite, holiday calendar, wifi notice, cloud bill, settlement report, linter question, CI restart notice, idempotency article, emoji poll, phone-shelf sheet, guest message, bot coverage report, bot dependency bump, icon options.' : '', fyiBtn: s.showFyi ? 'Hide' : 'Show them', toggleFyi: () => this.setState({ showFyi: !s.showFyi }),
+allOwned: un.length === 0,
+hasPanel: !!P, P: P || { groups: [] }, closePanel: () => this.setState({ panel: null, menu: null }),
+hasToast: !!s.toast, toast: s.toast || '', hasUndo: s.last ? 'inline' : 'none', undo: () => { const f = this.state.last; clearTimeout(this._t); this.setState({ toast: null, last: null }); if (f) f(); }
+};
+}
+}
+
+</script>
+</body></html>

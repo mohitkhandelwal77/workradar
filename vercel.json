@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/summary.js": { "includeFiles": "{prompts/**,js/summary-check.js}", "maxDuration": 10 }
+  }
+}

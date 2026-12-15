@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkRadar</title>
+<meta name="description" content="One screen for an engineering manager's day. Built by Mohit Khandelwal.">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#screen">Skip to content</a>
+
+<div class="app">
+  <!-- Phone only: top bar -->
+  <header class="topbar">
+    <a class="logo" href="#/" aria-label="WorkRadar home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-name">WorkRadar</span>
+    </a>
+    <nav class="pills" id="topPills" aria-label="Screens"></nav>
+  </header>
+
+  <aside class="side" id="side" aria-label="Main menu"></aside>
+
+  <main class="sheet" id="sheet">
+    <header class="page-head" id="pageHead"></header>
+    <div class="screen" id="screen" tabindex="-1"></div>
+    <footer class="built-foot"><button class="built-by" type="button" id="aboutOpen2">Built by <strong>Mohit Khandelwal</strong></button></footer>
+  </main>
+</div>
+<div id="panelRoot" class="panel-root"></div>
+
+<!-- About panel -->
+<dialog class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="about-inner">
+    <div class="about-top">
+      <p class="label">About</p>
+      <button class="btn btn-ghost" type="button" id="aboutClose">Close</button>
+    </div>
+    <h2 class="about-title" id="aboutTitle">Work<em>Radar</em></h2>
+    <p class="body-muted">One screen for an engineering manager's day.</p>
+
+    <h3 class="about-h">The problem</h3>
+    <p class="body">Every morning a manager opens Slack, Jira, GitHub and Email one by one, just to find out who is stuck and what needs them first. Important things hide between the noise.</p>
+
+    <h3 class="about-h">How WorkRadar helps</h3>
+    <p class="body">It pulls the day together on one screen. Fixed, readable rules rank every item and give a reason in plain words, such as "Blocked 2 days &middot; Nikhil is on leave". An AI writes a short daily summary that always names the items it is based on.</p>
+    <p class="body">The AI suggests. You act. Assign, Mark done and Snooze are always your own taps, and the app never messages anyone.</p>
+
+    <h3 class="about-h">Pretend data</h3>
+    <p class="body">Everything you see is made up: the team, the company and every message. No real Slack, Jira, GitHub or Email is connected.</p>
+
+    <p class="about-by">Built by <strong>Mohit Khandelwal</strong> &middot; Airtribe PM Launchpad final assignment, December 2026</p>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/priority.js"></script>
+<script src="js/store.js"></script>
+<script src="js/model.js"></script>
+<script src="js/fallback-summary.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/screens/parts/kpis.js"></script>
+<script src="js/summary-check.js"></script>
+<script src="js/screens/parts/summary.js"></script>
+<script src="js/screens/parts/whatif.js"></script>
+<script src="js/screens/parts/radar.js"></script>
+<script src="js/screens/parts/needs-panel.js"></script>
+<script src="js/screens/parts/board.js"></script>
+<script src="js/screens/parts/workload.js"></script>
+<script src="js/screens/parts/owner.js"></script>
+<script src="js/screens/parts/person-panel.js"></script>
+<script src="js/screens/parts/top5.js"></script>
+<script src="js/screens/parts/listview.js"></script>
+<script src="js/screens/actions.js"></script>
+<script src="js/screens/dashboard.js"></script>
+<script src="js/screens/feed.js"></script>
+<script src="js/screens/needs.js"></script>
+<script src="js/screens/done.js"></script>
+<script src="js/screens/parts/activity-card.js"></script>
+<script src="js/screens/activity.js"></script>
+<script src="js/screens/team.js"></script>
+<script src="js/screens/search.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

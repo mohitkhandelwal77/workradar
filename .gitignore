@@ -1,0 +1,19 @@
+# personal Claude settings and local tool files
+.claude/
+CLAUDE.local.md
+
+# secrets, never commit
+.env
+.env.*
+*.pem
+*.key
+
+# computer clutter
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+
+# other creators' reference videos and screenshots: keep them out of the public repo
+design/_references/
