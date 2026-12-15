@@ -24,3 +24,9 @@ WorkRadar v1 is a working MVP on pretend data. This is what would turn it into a
 ## 6. Quality and trust
 - Real-user testing with 5 engineering managers, and a measured "minutes saved each morning".
 - A wider AI test set (the 10 cases in `tests/eval-set.md` are the start) and a visible "why this line" link on every summary line.
+
+## From the competitor research (15 Dec)
+- Copy-only nudge when a pull request waits over 24 h (never sent).
+- 1:1 prep view per person.
+- Weekly trend, not only today vs Friday.
+- Details: `docs/COMPETITORS.md`.

@@ -45,6 +45,9 @@ These three are assumed personas (see Assumptions), not interview findings.
 | Real AI: answers that obey the rules in testing | No made-up items in any test answer; injection message not obeyed (`tests/live-ai-results-2026-12-15.md`) |
 | Managers who say they would use it weekly | 4 of 5 (guess, needs testing) |
 
+## 6b. Competitors and market (short)
+Tools like LinearB, Swarmia and Jellyfish measure how a team ships over weeks or report to executives; Slack AI recaps cover Slack only; Rovo and Glean answer questions you ask. From public pages, none combines a morning cross-tool page, a rules-based ranking explained in words, a checked AI summary and the manager's own actions with Undo. Full notes, sources and what could not be confirmed: `docs/COMPETITORS.md`.
+
 ## 7. MVP scope
 **In:** one Dashboard; All work, Needs you, Done, Activity, Team and Search; fixed priority rules; AI daily summary with backup; Assign, Mark done, Snooze, Reply with Undo; what-if cards; phone layout. All data is pretend.
 **Out for now:** real connections and sign-in, sending any message, several teams, settings, notifications.
