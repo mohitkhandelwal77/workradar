@@ -46,7 +46,7 @@ Last updated: 16 Dec 2026 (session 4)
 ## Open questions / waiting on Mohit
 - Mohit: Claude runs the tests himself; Mohit only looks at the short list in `docs/MOHIT_TEST_CHECKLIST.md` (new section "Fix round 2") after "Ship it".
 - PRD reviewed 16 Dec (Mohit): user-evidence line kept as is (honest, no survey); personas kept and labelled assumed; metrics updated (27 of 27 checks, live AI results); AI-busy risk and live links added. PRD done unless Mohit wants more.
-- Check the "design tool" wording in `docs/AI_WORKFLOW.md` (I wrote "a second Claude Code session").
+- "Design tool" wording fixed 16 Dec: design made in Claude Design from Mohit's own Pinterest and social-media research.
 - Answered 16 Dec: blocker rule OK (waiting, not stuck); add "Reset my changes" (built, in Activity); activity log already live and saved after refresh.
 - Real Gemini TESTED 15 Dec (see above); was: needs "Ship it", then Mohit pastes `GEMINI_API_KEY` into Vercel himself, then run `tests/eval-set.md` by hand.
 
