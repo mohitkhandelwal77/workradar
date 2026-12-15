@@ -12,6 +12,7 @@ An engineering manager starts the day by opening Slack, Jira, GitHub and Email o
 - **Secondary:** tech leads who cover for the manager.
 
 ## 3. User personas
+These three are assumed personas (see Assumptions), not interview findings.
 | Persona | About | Wants |
 |---|---|---|
 | **Mohit, EM of a payments team (8 people)** | A launch is 3 days away; juggles meetings | To know in 2 minutes who is blocked and what needs his answer |
@@ -40,7 +41,8 @@ An engineering manager starts the day by opening Slack, Jira, GitHub and Email o
 | Time to know the day's top risks | under 2 minutes (guess, to be timed with real managers) |
 | Items shown with a reason in words | 100% |
 | AI summary lines naming real items | 100%; falls back to a ready-made summary otherwise |
-| Acceptance checks passing | 23 of 23 |
+| Written acceptance checks passing | 27 of 27 (run in a real browser, 15 to 16 Dec) |
+| Real AI: answers that obey the rules in testing | No made-up items in any test answer; injection message not obeyed (`tests/live-ai-results-2026-12-15.md`) |
 | Managers who say they would use it weekly | 4 of 5 (guess, needs testing) |
 
 ## 7. MVP scope
@@ -54,6 +56,7 @@ An engineering manager starts the day by opening Slack, Jira, GitHub and Email o
 - The story is fixed at Mon 14 Dec 2026, 9 am IST so the demo is repeatable.
 - No user survey was run; the pain points come from my own experience and desk research.
 - Changes are saved in the browser only, for one person.
+- **The AI can be busy or wrong.** Seen live: Google's model answered "busy" (503), and the app showed the ready-made summary with a small note instead of an error. Every AI line is checked against real item ids before it is shown.
 - **Blockers follow the real fix.** Moving a stuck item to someone else does not unblock it; the person it waits on has to finish. If the manager gives the blocking item to a working person, the waiting person shows as waiting (with a restart day), not stuck. If the blocking item is done, they are free.
 
 ## 9. Features (must-have vs nice-to-have)
@@ -67,5 +70,7 @@ An engineering manager starts the day by opening Slack, Jira, GitHub and Email o
 | What-if cards for leave, sickness, handover | Several teams and a roll-up |
 | Search across all sources | Live updates and alerts |
 | Phone layout, reduced motion | Real connections and sign-in |
+
+Live: https://workradar-mohitkhandelwal.vercel.app · Code: https://github.com/mohitkhandelwal77/workradar
 
 *Built by Mohit Khandelwal. Full future list: `docs/FUTURE_IMPROVEMENTS.md`.*

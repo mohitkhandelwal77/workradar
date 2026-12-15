@@ -39,7 +39,7 @@ Last updated: 16 Dec 2026 (session 4)
 
 ## Open questions / waiting on Mohit
 - Mohit: Claude runs the tests himself; Mohit only looks at the short list in `docs/MOHIT_TEST_CHECKLIST.md` (new section "Fix round 2") after "Ship it".
-- Review `docs/PRD.md`. Question: add a note on user evidence (your own experience) under Assumptions? Recommended only if you actually spoke to someone.
+- PRD reviewed 16 Dec (Mohit): user-evidence line kept as is (honest, no survey); personas kept and labelled assumed; metrics updated (27 of 27 checks, live AI results); AI-busy risk and live links added. PRD done unless Mohit wants more.
 - Change at least one priority weight in `WEIGHTS` in `js/priority.js` yourself and log why in `docs/AI_WORKFLOW.md`.
 - Check the "design tool" wording in `docs/AI_WORKFLOW.md` (I wrote "a second Claude Code session").
 - Answered 16 Dec: blocker rule OK (waiting, not stuck); add "Reset my changes" (built, in Activity); activity log already live and saved after refresh.
