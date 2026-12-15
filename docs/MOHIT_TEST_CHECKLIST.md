@@ -25,7 +25,7 @@ Mohit decided (15 Dec): build everything first, then he runs this whole list in 
 - [ ] Open SL-3 (Slack) and tap Reply: suggested wording appears. Edit it, "Copy reply" or "Save to my log". The log says "(not sent)". Alerts and Jira tickets have no Reply button.
 - [ ] Refresh the page: the log is still there (saved in this browser).
 
-## Fix round 2 (16 Dec): blockers, Undo in Activity, hint, rename
+## Fix round 2 (15 Dec): blockers, Undo in Activity, hint, rename
 Claude already ran these in a real browser at 1440x900, 1440x800 and 390x844 (20 of 20 passed). They are here for your own look.
 - [ ] Open JI-231 (Kavya, blocked), tap Assign: a yellow "Heads up" note says assigning it will not unblock it, because it waits for JI-232 (Nikhil, on leave). Tap "Assign JI-232 instead", pick Arjun.
 - [ ] The toast says Kavya’s JI-231 is no longer stuck. People blocked goes 3 to 2, Launch risk High to Medium, Kavya reads "Restarts Tue when Arjun is ready" and JI-231 shows WAITING (not BLOCKED).

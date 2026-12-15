@@ -1,4 +1,4 @@
-# Fix round 2, 16 Dec 2026 (Claude, Edge, 1440x900 / 1440x800 / 390x844)
+# Fix round 2, 15 Dec 2026 (Claude, Edge, 1440x900 / 1440x800 / 390x844)
 
 **20 of 20 flow checks passed** plus the start-number and layout checks at all three sizes; priority-test.html 5 of 5.
 

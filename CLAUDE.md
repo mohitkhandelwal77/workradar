@@ -6,7 +6,7 @@
 - Ask me about the product and its users (what should happen, for whom), not about technology.
 - Make sensible technical choices yourself. Tell me in one line what you chose and why.
 - Keep answers short. You may question my decisions: suggest changes, don't just agree.
-- Mohit tests once at the end (docs/MOHIT_TEST_CHECKLIST.md). Build and test each step yourself in a real browser (1440x900, 1440x800, 390x844), add what he should check to that list, and keep going without waiting for "next".
+- Claude runs all tests; Mohit only takes a light look (docs/MOHIT_TEST_CHECKLIST.md). Build and test each step yourself in a real browser (1440x900, 1440x800, 390x844), add what he should check to that list, and keep going without waiting for "next".
 - Before stopping, update status.md (done, decisions, files changed, next). After each important prompt, add a row to docs/AI_WORKFLOW.md.
 
 # Project: WorkRadar
@@ -27,7 +27,7 @@ A web app for an engineering manager. One screen shows the team's day: top work,
 - Assign, Mark done and Snooze are saved in this browser, with Undo.
 - Never put passwords or secret keys in any file. The AI key lives only in Vercel's settings (GEMINI_API_KEY).
 - All screens follow design/DESIGN.md. Dark theme only. design/prototype/ is a picture and behaviour spec: never copy its code. Respect "reduced motion": no animation for people who turn it off.
-- Do not save to GitHub until I say "Ship it".
+- GitHub and Vercel are live (shipped 15 Dec): github.com/mohitkhandelwal77/workradar. Save new changes to GitHub only when I ask or approve; never put keys in files.
 
 ## Session commands
 - When I say **"end session"**: run the `end-session` skill. Save everything (status.md, docs/AI_WORKFLOW.md, any out-of-date docs), write docs/RESUME.md, and give me one prompt to paste into a new chat.

@@ -192,7 +192,7 @@ and test again.
 ```
 Check: every check passes; results saved.
 
-## Prompt 11: Ship it
+## Prompt 11: Ship it (DONE 15 Dec 2026: repo workradar, live on Vercel, see docs/DEPLOY.md)
 ```
 Ship it. Save this to my GitHub as a new public project called workradar, leaving out anything secret
 and my personal Claude settings. Note: "WorkRadar v1".

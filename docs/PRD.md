@@ -41,7 +41,7 @@ These three are assumed personas (see Assumptions), not interview findings.
 | Time to know the day's top risks | under 2 minutes (guess, to be timed with real managers) |
 | Items shown with a reason in words | 100% |
 | AI summary lines naming real items | 100%; falls back to a ready-made summary otherwise |
-| Written acceptance checks passing | 27 of 27 (run in a real browser, 15 to 16 Dec) |
+| Written acceptance checks passing | 27 of 27 (run in a real browser, 15 to 15 Dec) |
 | Real AI: answers that obey the rules in testing | No made-up items in any test answer; injection message not obeyed (`tests/live-ai-results-2026-12-15.md`) |
 | Managers who say they would use it weekly | 4 of 5 (guess, needs testing) |
 
